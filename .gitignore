@@ -1,0 +1,27 @@
+﻿.env
+**/.env
+.env.local
+.env.*.local
+
+# Node modules
+backend/node_modules/
+frontend-anhbacsi/node_modules/
+frontend-benh-nhan/node_modules/
+frontend-quan-tri/node_modules/
+
+# Puppeteer local Chromium cache (large binaries)
+backend/node_modules/puppeteer/.local-chromium/
+
+# Build outputs / temp
+dist/
+build/
+temp/
+temp/**/
+*.log
+
+# IDE/editor
+.vscode/
+.DS_Store
+
+# Optional: skip local accounts doc if không muốn public
+khong_duoc_xoa.txt

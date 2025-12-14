@@ -1,0 +1,49 @@
+{
+    "name": "he-thong-dat-lich-kham-benh-backend",
+    "version": "1.0.0",
+    "description": "Backend API cho hệ thống đặt lịch khám bệnh - Bệnh viện Bình Dương",
+    "main": "src/app.js",
+    "scripts": {
+        "start": "node src/app.js",
+        "dev": "nodemon src/app.js",
+        "seed": "node src/seeders/seed.js",
+        "migrate": "node src/migrations/migrate.js"
+    },
+    "keywords": [
+        "clinic",
+        "appointment",
+        "medical",
+        "hospital"
+    ],
+    "author": "Huynh Huu Hoanh",
+    "license": "MIT",
+    "dependencies": {
+        "@google/generative-ai": "^0.24.1",
+        "@pdf-lib/fontkit": "^1.1.1",
+        "axios": "^1.12.2",
+        "bcrypt": "^6.0.0",
+        "bcryptjs": "^2.4.3",
+        "cors": "^2.8.5",
+        "docx": "^9.5.1",
+        "dotenv": "^16.3.1",
+        "express": "^4.18.2",
+        "express-validator": "^7.0.1",
+        "html-pdf-node": "^1.0.8",
+        "jimp": "^0.22.12",
+        "jsonwebtoken": "^9.0.2",
+        "jsqr": "^1.4.0",
+        "moment": "^2.29.4",
+        "multer": "^1.4.5-lts.1",
+        "mysql2": "^3.15.2",
+        "node-cron": "^4.2.1",
+        "nodemailer": "^6.9.7",
+        "pdf-lib": "^1.17.1",
+        "qrcode": "^1.5.4",
+        "sequelize": "^6.35.0",
+        "uuid": "^9.0.1",
+        "xlsx": "^0.18.5"
+    },
+    "devDependencies": {
+        "nodemon": "^3.0.2"
+    }
+}

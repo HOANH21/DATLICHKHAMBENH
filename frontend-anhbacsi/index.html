@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Ảnh Bác Sĩ</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: white;
+            border-radius: 20px;
+            padding: 20px 40px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex: 1;
+        }
+
+        .header-logo {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .header-text {
+            flex: 1;
+        }
+
+        .header-text h1 {
+            color: #333;
+            font-size: 24px;
+            margin: 0;
+            font-weight: 700;
+        }
+
+        .header-text p {
+            color: #666;
+            font-size: 14px;
+            margin: 5px 0 0 0;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .mode-switcher {
+            display: flex;
+            gap: 10px;
+            background: #f8f9ff;
+            padding: 5px;
+            border-radius: 12px;
+        }
+
+        .mode-btn {
+            padding: 10px 25px;
+            border: none;
+            border-radius: 8px;
+            background: transparent;
+            color: #667eea;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .mode-btn:hover {
+            background: rgba(102, 126, 234, 0.1);
+        }
+
+        .mode-btn.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 3px 10px rgba(102, 126, 234, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                padding: 20px;
+            }
+
+            .header-left {
+                width: 100%;
+            }
+
+            .header-right {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .mode-switcher {
+                width: 100%;
+            }
+
+            .mode-btn {
+                flex: 1;
+            }
+        }
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: 450px 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 1024px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .panel {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .panel-title {
+            color: #667eea;
+            font-size: 24px;
+            margin-bottom: 20px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-box {
+            background: linear-gradient(135deg, #e7f3ff 0%, #d1ecf1 100%);
+            border-left: 4px solid #17a2b8;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .info-box p {
+            color: #0c5460;
+            font-size: 14px;
+            line-height: 1.6;
+            margin: 5px 0;
+        }
+
+        .search-box {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 18px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 14px 16px 14px 45px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 15px;
+            transition: all 0.3s;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+        }
+
+        .filter-section {
+            margin-bottom: 20px;
+        }
+
+        .filter-label {
+            color: #333;
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .filter-buttons {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .filter-btn {
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 14px;
+            font-weight: 600;
+            color: #666;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .filter-btn:hover {
+            border-color: #667eea;
+            background: #f8f9ff;
+        }
+
+        .filter-btn.active {
+            border-color: #667eea;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .gender-filter-btn {
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 14px;
+            font-weight: 600;
+            color: #666;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .gender-filter-btn:hover {
+            border-color: #11998e;
+            background: #e8fff9;
+            transform: translateY(-2px);
+        }
+
+        .gender-filter-btn.active {
+            border-color: #11998e;
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+        }
+
+        .filter-count {
+            background: rgba(255, 255, 255, 0.3);
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+        }
+
+        .filter-btn.active .filter-count {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .doctor-list {
+            max-height: 650px;
+            overflow-y: auto;
+            padding-right: 5px;
+        }
+
+        .doctor-list::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .doctor-list::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        .doctor-list::-webkit-scrollbar-thumb {
+            background: #667eea;
+            border-radius: 10px;
+        }
+
+        .doctor-card {
+            display: flex;
+            gap: 15px;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            align-items: center;
+        }
+
+        .doctor-card:hover {
+            border-color: #667eea;
+            background: #f8f9ff;
+            transform: translateX(5px);
+        }
+
+        .doctor-card.selected {
+            border-color: #667eea;
+            background: linear-gradient(135deg, #e7eeff 0%, #d4e2ff 100%);
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .doctor-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            background: #e0e0e0;
+            border: 3px solid white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .doctor-info {
+            flex: 1;
+        }
+
+        .doctor-name {
+            color: #333;
+            font-size: 17px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .doctor-detail {
+            color: #666;
+            font-size: 13px;
+            margin: 3px 0;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-top: 6px;
+        }
+
+        .badge-success {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .badge-warning {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .upload-section {
+            text-align: center;
+        }
+
+        .selected-banner {
+            display: none;
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            text-align: left;
+        }
+
+        .selected-banner strong {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .selected-banner .name {
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .upload-zone {
+            border: 3px dashed #667eea;
+            border-radius: 16px;
+            padding: 60px 30px;
+            background: linear-gradient(135deg, #f8f9ff 0%, #e7eeff 100%);
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 25px;
+        }
+
+        .upload-zone:hover {
+            background: linear-gradient(135deg, #e7eeff 0%, #d4e2ff 100%);
+            border-color: #5568d3;
+            transform: scale(1.02);
+        }
+
+        .upload-zone.drag-over {
+            background: #d4e2ff;
+            border-color: #4556c0;
+            transform: scale(1.05);
+        }
+
+        .upload-icon {
+            font-size: 70px;
+            margin-bottom: 15px;
+        }
+
+        .upload-text {
+            color: #667eea;
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .upload-hint {
+            color: #999;
+            font-size: 14px;
+        }
+
+        .preview-section {
+            display: none;
+            margin: 25px 0;
+        }
+
+        .preview-image {
+            max-width: 100%;
+            max-height: 450px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            margin-bottom: 15px;
+        }
+
+        .file-info {
+            background: #e7f3ff;
+            padding: 12px;
+            border-radius: 10px;
+            color: #0066cc;
+            font-size: 14px;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 18px;
+            border: none;
+            border-radius: 12px;
+            font-size: 17px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 15px;
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+        }
+
+        .btn-success:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(17, 153, 142, 0.4);
+        }
+
+        .btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        .alert {
+            padding: 15px 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            display: none;
+            animation: slideIn 0.3s;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border-left: 4px solid #28a745;
+        }
+
+        .alert-error {
+            background: #f8d7da;
+            color: #721c24;
+            border-left: 4px solid #dc3545;
+        }
+
+        .alert-info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border-left: 4px solid #17a2b8;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .spinner {
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid #667eea;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .result-box {
+            display: none;
+            background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+            border: 2px solid #28a745;
+            border-radius: 12px;
+            padding: 30px;
+            margin-top: 25px;
+        }
+
+        .result-box h3 {
+            color: #155724;
+            margin-bottom: 15px;
+            font-size: 22px;
+        }
+
+        .result-box p {
+            color: #155724;
+            margin: 10px 0;
+            font-size: 15px;
+        }
+
+        .result-image {
+            max-width: 300px;
+            border-radius: 12px;
+            margin-top: 20px;
+            border: 4px solid white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #999;
+        }
+
+        .empty-icon {
+            font-size: 70px;
+            margin-bottom: 15px;
+        }
+
+        #fileInput {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-left">
+                <div class="header-logo">
+                    💉
+                </div>
+                <div class="header-text">
+                    <h1 id="headerTitle">Upload Ảnh Đại Diện Bác Sĩ</h1>
+                </div>
+            </div>
+
+            <div class="header-right">
+                <!-- Mode Switcher -->
+                <div class="mode-switcher">
+                    <button class="mode-btn active" data-mode="doctor" onclick="switchMode('doctor')">
+                        👨‍⚕️ Bác Sĩ
+                    </button>
+                    <button class="mode-btn" data-mode="patient" onclick="switchMode('patient')">
+                        🏥 Bệnh Nhân
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-grid">
+            <!-- Left Panel - Doctor List -->
+            <div class="panel">
+                <div class="panel-title" id="panelTitle">👨‍⚕️ Danh sách Bác sĩ</div>
+
+                <div class="info-box">
+                    <p><strong>📌 Hướng dẫn:</strong></p>
+                    <p>1. Chọn bác sĩ từ danh sách</p>
+                    <p>2. Chọn ảnh để upload</p>
+                    <p>3. Click "Upload" để lưu</p>
+                </div>
+
+                <div class="alert" id="doctorAlert"></div>
+
+                <div class="filter-section">
+                    <label class="filter-label">🎯 Lọc theo trạng thái:</label>
+                    <div class="filter-buttons">
+                        <button class="filter-btn active" data-filter="all">
+                            📋 Tất cả
+                            <span class="filter-count" id="countAll">0</span>
+                        </button>
+                        <button class="filter-btn" data-filter="has-photo">
+                            ✅ Có ảnh
+                            <span class="filter-count" id="countHasPhoto">0</span>
+                        </button>
+                        <button class="filter-btn" data-filter="no-photo">
+                            ⚠️ Chưa có
+                            <span class="filter-count" id="countNoPhoto">0</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="filter-section">
+                    <label class="filter-label">👥 Lọc theo giới tính:</label>
+                    <div class="filter-buttons">
+                        <button class="gender-filter-btn active" data-gender="all">
+                            👤 Tất cả
+                            <span class="filter-count" id="countGenderAll">0</span>
+                        </button>
+                        <button class="gender-filter-btn" data-gender="Nam">
+                            👨 Nam
+                            <span class="filter-count" id="countGenderMale">0</span>
+                        </button>
+                        <button class="gender-filter-btn" data-gender="Nữ">
+                            👩 Nữ
+                            <span class="filter-count" id="countGenderFemale">0</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="search-box">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" class="search-input" id="searchInput" placeholder="Tìm kiếm tên, mã bác sĩ...">
+                </div>
+
+                <div class="loading" id="doctorLoading">
+                    <div class="spinner"></div>
+                    <p style="color: #667eea; font-weight: 600;">Đang tải...</p>
+                </div>
+
+                <div class="doctor-list" id="doctorList"></div>
+            </div>
+
+            <!-- Right Panel - Upload Section -->
+            <div class="panel">
+                <div class="panel-title">📸 Upload Ảnh</div>
+
+                <div class="selected-banner" id="selectedBanner">
+                    <strong>Đang upload cho:</strong>
+                    <div class="name" id="selectedDoctorName"></div>
+                </div>
+
+                <div class="info-box">
+                    <p><strong>✅ Yêu cầu:</strong></p>
+                    <p>• Định dạng: JPG, PNG, GIF</p>
+                    <p>• Dung lượng tối đa: 5MB</p>
+                    <p>• Khuyến nghị: Ảnh vuông, rõ nét</p>
+                </div>
+
+                <div class="alert" id="uploadAlert"></div>
+
+                <div class="upload-zone" id="uploadZone">
+                    <input type="file" id="fileInput" accept="image/*">
+                    <div class="upload-icon">📁</div>
+                    <div class="upload-text">Kéo thả ảnh vào đây</div>
+                    <div class="upload-hint">hoặc click để chọn file</div>
+                </div>
+
+                <div class="preview-section" id="previewSection">
+                    <img id="previewImage" class="preview-image" alt="Preview">
+                    <div class="file-info" id="fileInfo"></div>
+                </div>
+
+                <div class="loading" id="uploadLoading">
+                    <div class="spinner"></div>
+                    <p style="color: #667eea; font-weight: 600;">Đang upload...</p>
+                </div>
+
+                <button class="btn btn-success" id="uploadBtn" disabled>
+                    📤 Upload Ảnh
+                </button>
+
+                <div class="result-box" id="resultBox"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:5000/api';
+
+        let currentMode = 'doctor'; // 'doctor' or 'patient'
+        let selectedDoctor = null;
+        let selectedFile = null;
+        let allDoctors = [];
+        let currentFilter = 'all';
+        let currentGender = 'all';
+
+        // Elements
+        const doctorList = document.getElementById('doctorList');
+        const doctorLoading = document.getElementById('doctorLoading');
+        const searchInput = document.getElementById('searchInput');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const genderFilterBtns = document.querySelectorAll('.gender-filter-btn');
+        const uploadZone = document.getElementById('uploadZone');
+        const fileInput = document.getElementById('fileInput');
+        const previewSection = document.getElementById('previewSection');
+        const previewImage = document.getElementById('previewImage');
+        const fileInfo = document.getElementById('fileInfo');
+        const selectedBanner = document.getElementById('selectedBanner');
+        const selectedDoctorName = document.getElementById('selectedDoctorName');
+        const uploadBtn = document.getElementById('uploadBtn');
+        const uploadLoading = document.getElementById('uploadLoading');
+        const uploadAlert = document.getElementById('uploadAlert');
+        const doctorAlert = document.getElementById('doctorAlert');
+        const resultBox = document.getElementById('resultBox');
+
+        // Switch Mode Function
+        function switchMode(mode) {
+            currentMode = mode;
+
+            // Update button states
+            document.querySelectorAll('.mode-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.querySelector(`[data-mode="${mode}"]`).classList.add('active');
+
+            // Update titles
+            if (mode === 'doctor') {
+                document.getElementById('headerTitle').innerHTML = 'Upload Ảnh Đại Diện Bác Sĩ';
+                document.getElementById('panelTitle').innerHTML = '👨‍⚕️ Danh sách Bác sĩ';
+                loadDoctors();
+            } else {
+                document.getElementById('headerTitle').innerHTML = 'Upload Ảnh Đại Diện Bệnh Nhân';
+                document.getElementById('panelTitle').innerHTML = '🏥 Danh sách Bệnh nhân';
+                loadPatients();
+            }
+
+            // Reset selection and filter
+            selectedDoctor = null;
+            selectedFile = null;
+            currentFilter = 'all';
+            currentGender = 'all';
+            selectedBanner.style.display = 'none';
+            previewSection.style.display = 'none';
+            uploadBtn.disabled = true;
+
+            // Reset filter buttons
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelector('[data-filter="all"]').classList.add('active');
+
+            // Reset gender filter buttons
+            document.querySelectorAll('.gender-filter-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelector('[data-gender="all"]').classList.add('active');
+        }
+
+        // Load doctors on page load
+        loadDoctors();
+
+        // Load Doctors
+        async function loadDoctors() {
+            doctorLoading.style.display = 'block';
+            doctorList.innerHTML = '';
+
+            try {
+                const response = await fetch(`${API_URL}/bac-si`);
+                const data = await response.json();
+
+                if (data.success) {
+                    allDoctors = data.data;
+                    renderDoctors(allDoctors);
+                    updateFilterCounts();
+                } else {
+                    showAlert(doctorAlert, `❌ ${data.message}`, 'error');
+                }
+            } catch (error) {
+                showAlert(doctorAlert, `❌ Lỗi tải dữ liệu: ${error.message}`, 'error');
+            } finally {
+                doctorLoading.style.display = 'none';
+            }
+        }
+
+        // Load Patients
+        async function loadPatients() {
+            doctorLoading.style.display = 'block';
+            doctorList.innerHTML = '';
+
+            try {
+                const response = await fetch(`${API_URL}/benh-nhan`);
+                const data = await response.json();
+
+                if (data.success) {
+                    allDoctors = data.data; // Reuse same variable for simplicity
+                    renderPatients(allDoctors);
+                    updateFilterCounts();
+                } else {
+                    showAlert(doctorAlert, `❌ ${data.message}`, 'error');
+                }
+            } catch (error) {
+                showAlert(doctorAlert, `❌ Lỗi tải dữ liệu: ${error.message}`, 'error');
+            } finally {
+                doctorLoading.style.display = 'none';
+            }
+        }
+
+        // Render Doctors
+        function renderDoctors(doctors) {
+            doctorList.innerHTML = '';
+
+            if (doctors.length === 0) {
+                doctorList.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-icon">👨‍⚕️</div>
+                        <p>Không tìm thấy bác sĩ</p>
+                    </div>
+                `;
+                return;
+            }
+
+            doctors.forEach(doctor => {
+                const card = document.createElement('div');
+                card.className = 'doctor-card';
+
+                const avatarUrl = doctor.anh_dai_dien
+                    ? `http://localhost:5000${doctor.anh_dai_dien}`
+                    : 'https://via.placeholder.com/80?text=No+Photo';
+
+                const hocVi = doctor.hoc_vi ? `<span style="font-weight: 600;">${doctor.hoc_vi}</span> ` : '';
+
+                card.innerHTML = `
+                    <img src="${avatarUrl}" class="doctor-avatar" alt="${doctor.ho_ten || 'Bác sĩ'}">
+                    <div class="doctor-info">
+                        <div class="doctor-name">${hocVi}${doctor.ho_ten || 'Chưa có tên'}</div>
+                        <div class="doctor-detail">📋 Mã: ${doctor.ma_bac_si}</div>
+                        <div class="doctor-detail">🏥 ${doctor.chuyenKhoa?.ten_chuyen_khoa || 'Chưa xác định'}</div>
+                        <span class="badge ${doctor.anh_dai_dien ? 'badge-success' : 'badge-warning'}">
+                            ${doctor.anh_dai_dien ? '✓ Đã có ảnh' : '⚠ Chưa có ảnh'}
+                        </span>
+                    </div>
+                `;
+
+                card.addEventListener('click', () => selectDoctor(doctor, card));
+                doctorList.appendChild(card);
+            });
+        }
+
+        // Render Patients
+        function renderPatients(patients) {
+            doctorList.innerHTML = '';
+
+            if (patients.length === 0) {
+                doctorList.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-icon">🏥</div>
+                        <p>Không tìm thấy bệnh nhân</p>
+                    </div>
+                `;
+                return;
+            }
+
+            patients.forEach(patient => {
+                const card = document.createElement('div');
+                card.className = 'doctor-card';
+
+                const avatarUrl = patient.avatar
+                    ? `http://localhost:5000${patient.avatar}`
+                    : 'https://via.placeholder.com/80?text=No+Photo';
+
+                card.innerHTML = `
+                    <img src="${avatarUrl}" class="doctor-avatar" alt="${patient.ho_ten || 'Bệnh nhân'}">
+                    <div class="doctor-info">
+                        <div class="doctor-name">${patient.ho_ten || 'Chưa có tên'}</div>
+                        <div class="doctor-detail">📋 Mã: ${patient.ma_benh_nhan}</div>
+                        <div class="doctor-detail">📱 ${patient.so_dien_thoai || 'Chưa có SĐT'}</div>
+                        <span class="badge ${patient.avatar ? 'badge-success' : 'badge-warning'}">
+                            ${patient.avatar ? '✓ Đã có ảnh' : '⚠ Chưa có ảnh'}
+                        </span>
+                    </div>
+                `;
+
+                card.addEventListener('click', () => selectDoctor(patient, card));
+                doctorList.appendChild(card);
+            });
+        }
+
+        // Search
+        searchInput.addEventListener('input', (e) => {
+            const keyword = e.target.value.toLowerCase().trim();
+            applyFilters(keyword);
+        });
+
+        // Filter Buttons
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Update active state
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                // Update current filter
+                currentFilter = btn.getAttribute('data-filter');
+
+                // Apply filters
+                const keyword = searchInput.value.toLowerCase().trim();
+                applyFilters(keyword);
+            });
+        });
+
+        // Gender Filter Buttons
+        genderFilterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Update active state
+                genderFilterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                // Update current gender filter
+                currentGender = btn.getAttribute('data-gender');
+
+                // Apply filters
+                const keyword = searchInput.value.toLowerCase().trim();
+                applyFilters(keyword);
+            });
+        });
+
+        // Apply Filters (combines search + filter + gender)
+        function applyFilters(keyword = '') {
+            let filtered = allDoctors;
+
+            // Apply photo filter first (works for both doctor and patient)
+            if (currentFilter === 'has-photo') {
+                if (currentMode === 'doctor') {
+                    filtered = filtered.filter(d => d.anh_dai_dien);
+                } else {
+                    filtered = filtered.filter(d => d.avatar);
+                }
+            } else if (currentFilter === 'no-photo') {
+                if (currentMode === 'doctor') {
+                    filtered = filtered.filter(d => !d.anh_dai_dien);
+                } else {
+                    filtered = filtered.filter(d => !d.avatar);
+                }
+            }
+
+            // Apply gender filter
+            if (currentGender !== 'all') {
+                filtered = filtered.filter(d => {
+                    if (currentMode === 'doctor') {
+                        return d.nguoiDung?.gioi_tinh === currentGender;
+                    } else {
+                        return d.gioi_tinh === currentGender;
+                    }
+                });
+            }
+
+            // Then apply search
+            if (keyword) {
+                if (currentMode === 'doctor') {
+                    filtered = filtered.filter(d =>
+                        (d.ho_ten && d.ho_ten.toLowerCase().includes(keyword)) ||
+                        (d.ma_bac_si && d.ma_bac_si.toLowerCase().includes(keyword))
+                    );
+                } else {
+                    filtered = filtered.filter(d =>
+                        (d.ho_ten && d.ho_ten.toLowerCase().includes(keyword)) ||
+                        (d.ma_benh_nhan && d.ma_benh_nhan.toLowerCase().includes(keyword))
+                    );
+                }
+            }
+
+            // Render based on current mode
+            if (currentMode === 'doctor') {
+                renderDoctors(filtered);
+            } else {
+                renderPatients(filtered);
+            }
+        }
+
+        // Update Filter Counts
+        function updateFilterCounts() {
+            const countAll = allDoctors.length;
+            let countHasPhoto, countNoPhoto, countMale, countFemale;
+
+            if (currentMode === 'doctor') {
+                countHasPhoto = allDoctors.filter(d => d.anh_dai_dien).length;
+                countNoPhoto = allDoctors.filter(d => !d.anh_dai_dien).length;
+                countMale = allDoctors.filter(d => d.nguoiDung?.gioi_tinh === 'Nam').length;
+                countFemale = allDoctors.filter(d => d.nguoiDung?.gioi_tinh === 'Nữ').length;
+            } else {
+                countHasPhoto = allDoctors.filter(d => d.avatar).length;
+                countNoPhoto = allDoctors.filter(d => !d.avatar).length;
+                countMale = allDoctors.filter(d => d.gioi_tinh === 'Nam').length;
+                countFemale = allDoctors.filter(d => d.gioi_tinh === 'Nữ').length;
+            }
+
+            document.getElementById('countAll').textContent = countAll;
+            document.getElementById('countHasPhoto').textContent = countHasPhoto;
+            document.getElementById('countNoPhoto').textContent = countNoPhoto;
+            document.getElementById('countGenderAll').textContent = countAll;
+            document.getElementById('countGenderMale').textContent = countMale;
+            document.getElementById('countGenderFemale').textContent = countFemale;
+        }
+
+        // Select Doctor
+        function selectDoctor(doctor, cardElement) {
+            document.querySelectorAll('.doctor-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+
+            cardElement.classList.add('selected');
+            selectedDoctor = doctor;
+
+            selectedBanner.style.display = 'block';
+            selectedDoctorName.textContent = `${doctor.ho_ten} (${doctor.ma_bac_si})`;
+
+            if (selectedFile) {
+                uploadBtn.disabled = false;
+            }
+
+            showAlert(uploadAlert, `✅ Đã chọn: ${doctor.ho_ten}`, 'info');
+        }
+
+        // Upload Zone
+        uploadZone.addEventListener('click', () => fileInput.click());
+
+        uploadZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadZone.classList.add('drag-over');
+        });
+
+        uploadZone.addEventListener('dragleave', () => {
+            uploadZone.classList.remove('drag-over');
+        });
+
+        uploadZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadZone.classList.remove('drag-over');
+
+            if (e.dataTransfer.files.length > 0) {
+                handleFile(e.dataTransfer.files[0]);
+            }
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                handleFile(e.target.files[0]);
+            }
+        });
+
+        // Handle File
+        function handleFile(file) {
+            if (!file.type.startsWith('image/')) {
+                showAlert(uploadAlert, '❌ Vui lòng chọn file ảnh!', 'error');
+                return;
+            }
+
+            if (file.size > 5 * 1024 * 1024) {
+                showAlert(uploadAlert, '❌ File quá lớn! Tối đa 5MB', 'error');
+                return;
+            }
+
+            selectedFile = file;
+
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                previewImage.src = e.target.result;
+                previewSection.style.display = 'block';
+                fileInfo.textContent = `📄 ${file.name} - ${(file.size / 1024 / 1024).toFixed(2)} MB`;
+            };
+            reader.readAsDataURL(file);
+
+            if (selectedDoctor) {
+                uploadBtn.disabled = false;
+            }
+
+            showAlert(uploadAlert, '✅ Đã chọn ảnh', 'success');
+        }
+
+        // Upload
+        uploadBtn.addEventListener('click', async () => {
+            if (!selectedDoctor) {
+                const entityName = currentMode === 'doctor' ? 'bác sĩ' : 'bệnh nhân';
+                showAlert(uploadAlert, `❌ Vui lòng chọn ${entityName}!`, 'error');
+                return;
+            }
+
+            if (!selectedFile) {
+                showAlert(uploadAlert, '❌ Vui lòng chọn ảnh!', 'error');
+                return;
+            }
+
+            const formData = new FormData();
+
+            // Different field names for doctor vs patient
+            if (currentMode === 'doctor') {
+                formData.append('anh_dai_dien', selectedFile);
+            } else {
+                formData.append('anh', selectedFile);
+            }
+
+            uploadLoading.style.display = 'block';
+            uploadBtn.disabled = true;
+            resultBox.style.display = 'none';
+
+            try {
+                let apiEndpoint;
+                if (currentMode === 'doctor') {
+                    apiEndpoint = `${API_URL}/bac-si/${selectedDoctor.id}/upload-anh`;
+                } else {
+                    apiEndpoint = `${API_URL}/nguoi-dung/benh-nhan/${selectedDoctor.id}/upload-anh`;
+                }
+
+                const response = await fetch(apiEndpoint, {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    showAlert(uploadAlert, '✅ Upload thành công!', 'success');
+
+                    let imageUrl, entityName, entityCode;
+
+                    if (currentMode === 'doctor') {
+                        imageUrl = `http://localhost:5000${data.data.anh_dai_dien}`;
+                        entityName = data.data.ho_ten;
+                        entityCode = data.data.ma_bac_si;
+                    } else {
+                        imageUrl = `http://localhost:5000${data.data.avatar}`;
+                        entityName = selectedDoctor.ho_ten;
+                        entityCode = data.data.ma_benh_nhan;
+                    }
+
+                    resultBox.innerHTML = `
+                        <h3>✅ Upload thành công!</h3>
+                        <p><strong>${currentMode === 'doctor' ? 'Bác sĩ' : 'Bệnh nhân'}:</strong> ${entityName}</p>
+                        <p><strong>Mã:</strong> ${entityCode}</p>
+                        <img src="${imageUrl}" class="result-image" alt="Ảnh đã upload">
+                    `;
+                    resultBox.style.display = 'block';
+
+                    // Reload data
+                    if (currentMode === 'doctor') {
+                        loadDoctors();
+                    } else {
+                        loadPatients();
+                    }
+
+                    setTimeout(() => {
+                        previewSection.style.display = 'none';
+                        selectedFile = null;
+                        fileInput.value = '';
+                        uploadBtn.disabled = true;
+                    }, 3000);
+
+                } else {
+                    showAlert(uploadAlert, `❌ ${data.message}`, 'error');
+                }
+            } catch (error) {
+                showAlert(uploadAlert, `❌ Lỗi: ${error.message}`, 'error');
+            } finally {
+                uploadLoading.style.display = 'none';
+            }
+        });
+
+        // Helper
+        function showAlert(element, message, type) {
+            element.textContent = message;
+            element.className = `alert alert-${type}`;
+            element.style.display = 'block';
+
+            setTimeout(() => {
+                element.style.display = 'none';
+            }, 5000);
+        }
+    </script>
+</body>
+
+</html>
